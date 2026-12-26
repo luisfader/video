@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "unidades": "pixeles",
+  "origen": "esquina superior izquierda de cada imagen",
+  "convencion": "derecho e izquierdo anatomicos; en vista frontal derecha de Natalia = izquierda de pantalla",
+  "estado": "aproximado, ajustar visualmente; no es un rig calibrado",
+  "referencia": {
+    "archivo": "referencias/01_natalia_frontal.png",
+    "ancho": 1024,
+    "alto": 1536,
+    "articulaciones_reposo": {
+      "cuello": [512,246],
+      "cintura": [512,542],
+      "pelvis": [512,640],
+      "hombro_derecho": [388,300],
+      "codo_derecho": [282,500],
+      "muneca_derecha": [190,650],
+      "hombro_izquierdo": [636,300],
+      "codo_izquierdo": [740,500],
+      "muneca_izquierda": [831,650],
+      "cadera_derecha": [442,662],
+      "rodilla_derecha": [421,1043],
+      "tobillo_derecho": [400,1362],
+      "cadera_izquierda": [586,662],
+      "rodilla_izquierda": [602,1043],
+      "tobillo_izquierdo": [620,1362]
+    }
+  },
+  "piezas": [
+    {"archivo":"piezas/pelvis.png","id":"pelvis","padre":null,"anclaje":[183,154],"salidas":{"cintura":[183,32],"cadera_derecha":[105,156],"cadera_izquierda":[261,156]}},
+    {"archivo":"piezas/torso.png","id":"torso","padre":"pelvis","union":"cintura","anclaje":[135,320],"salidas":{"cuello":[135,31],"hombro_derecho":[39,70],"hombro_izquierdo":[231,70]}},
+    {"archivo":"piezas/cabeza.png","id":"cabeza","padre":"torso","union":"cuello","anclaje":[146,263]},
+    {"archivo":"piezas/cabello_posterior.png","id":"cabello_posterior","padre":"cabeza","anclaje":[129,226],"nota":"dibujar como capa posterior; alinear a nuca"},
+    {"archivo":"piezas/brazo_derecho.png","id":"brazo_derecho","padre":"torso","union":"hombro_derecho","anclaje":[101,49],"salidas":{"codo":[47,254]}},
+    {"archivo":"piezas/antebrazo_derecho.png","id":"antebrazo_derecho","padre":"brazo_derecho","union":"codo","anclaje":[74,48],"salidas":{"muneca":[38,251]}},
+    {"archivo":"piezas/mano_derecha.png","id":"mano_derecha","padre":"antebrazo_derecho","union":"muneca","anclaje":[64,26]},
+    {"archivo":"piezas/brazo_izquierdo.png","id":"brazo_izquierdo","padre":"torso","union":"hombro_izquierdo","anclaje":[62,50],"salidas":{"codo":[119,256]}},
+    {"archivo":"piezas/antebrazo_izquierdo.png","id":"antebrazo_izquierdo","padre":"brazo_izquierdo","union":"codo","anclaje":[49,46],"salidas":{"muneca":[89,252]}},
+    {"archivo":"piezas/mano_izquierda.png","id":"mano_izquierda","padre":"antebrazo_izquierdo","union":"muneca","anclaje":[61,26]},
+    {"archivo":"piezas/muslo_derecho.png","id":"muslo_derecho","padre":"pelvis","union":"cadera_derecha","anclaje":[80,40],"salidas":{"rodilla":[92,369]}},
+    {"archivo":"piezas/pantorrilla_derecha.png","id":"pantorrilla_derecha","padre":"muslo_derecho","union":"rodilla","anclaje":[65,33],"salidas":{"tobillo":[65,306]}},
+    {"archivo":"piezas/pie_derecho.png","id":"pie_derecho","padre":"pantorrilla_derecha","union":"tobillo","anclaje":[64,34]},
+    {"archivo":"piezas/muslo_izquierdo.png","id":"muslo_izquierdo","padre":"pelvis","union":"cadera_izquierda","anclaje":[101,40],"salidas":{"rodilla":[92,369]}},
+    {"archivo":"piezas/pantorrilla_izquierda.png","id":"pantorrilla_izquierda","padre":"muslo_izquierdo","union":"rodilla","anclaje":[65,33],"salidas":{"tobillo":[65,306]}},
+    {"archivo":"piezas/pie_izquierdo.png","id":"pie_izquierdo","padre":"pantorrilla_izquierda","union":"tobillo","anclaje":[63,34]}
+  ],
+  "variantes": ["piezas/pelvis_tres_cuartos.png","piezas/pie_perfil.png"],
+  "nota": "Las anclas y puntos de reposo son estimaciones visuales, no mediciones anatomicas certificadas. Usar solapamientos y ajustar escalas en la primera composicion."
+}
